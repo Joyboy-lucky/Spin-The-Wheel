@@ -1,0 +1,317 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spin the Wheel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fddb92, #d1fdff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 10px solid #333;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotate(0deg);
+      transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .wheel span {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      transform-origin: 100% 100%;
+      text-align: center;
+      line-height: 2;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    /* 6 slices (60° each) */
+    .slice1 { background: #ff6b6b; transform: rotate(0deg) skewY(-60deg); }
+    .slice2 { background: #feca57; transform: rotate(60deg) skewY(-60deg); }
+    .slice3 { background: #48dbfb; transform: rotate(120deg) skewY(-60deg); }
+    .slice4 { background: #1dd1a1; transform: rotate(180deg) skewY(-60deg); }
+    .slice5 { background: #5f27cd; transform: rotate(240deg) skewY(-60deg); }
+    .slice6 { background: #ee5253; transform: rotate(300deg) skewY(-60deg); }
+
+    .pointer {
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 30px solid black;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 1rem;
+      border: none;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="pointer"></div>
+  <div class="wheel-container">
+    <div class="wheel" id="wheel">
+      <span class="slice1">70</span>
+      <span class="slice2">87</span>
+      <span class="slice3">116</span>
+      <span class="slice4">111</span>
+      <span class="slice5">98</span>
+      <span class="slice6">122</span>
+    </div>
+  </div>
+
+  <button onclick="spin()">SPIN</button>
+  <button onclick="stop()">STOP</button>
+
+  <p id="result">Spin to get a hidden number!</p>
+
+  <script>
+    let wheel = document.getElementById("wheel");
+    let spinning = false;
+    let currentRotation = 0;
+    let spinInterval;
+    const hiddenNumbers = [70, 87, 116, 111, 98, 122];
+
+    function spin() {
+      if (spinning) return;
+      spinning = true;
+      spinInterval = setInterval(() => {
+        currentRotation += 15;
+        wheel.style.transform = `rotate(${currentRotation}deg)`;
+      }, 50);
+    }
+
+    function stop() {
+      if (!spinning) return;
+      clearInterval(spinInterval);
+      spinning = false;
+
+      let finalRotation = currentRotation % 360;
+
+      // each slice = 60 degrees
+      let index = Math.floor(finalRotation / 60);
+      let chosen = hiddenNumbers[(6 - index) % 6];
+
+      document.getElementById("result").textContent =
+        "You got: " + chosen;
+    }
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Spin the Wheel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fddb92, #d1fdff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    .pointer {
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 30px solid black;
+      margin-bottom: 15px;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 10px solid #333;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotate(0deg);
+    }
+
+    .slice {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0% 0%;
+      text-align: center;
+      line-height: 2;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 8px;
+      font-size: 1rem;
+      border: none;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 5px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎡 Custom Spin the Wheel</h2>
+
+  <label>Set how many numbers you want: </label>
+  <input type="number" id="limit" min="2" max="12" value="6">
+  <button onclick="setInputs()">Set</button>
+
+  <div id="inputs"></div>
+  <button onclick="generateWheel()">Generate Wheel</button>
+
+  <div class="pointer"></div>
+  <div class="wheel-container">
+    <div class="wheel" id="wheel"></div>
+  </div>
+
+  <button onclick="spin()">SPIN</button>
+  <button onclick="stop()">STOP</button>
+
+  <p id="result">Enter numbers & spin!</p>
+
+  <script>
+    let wheel = document.getElementById("wheel");
+    let spinning = false;
+    let currentRotation = 0;
+    let spinInterval;
+    let numbers = [];
+
+    function setInputs() {
+      let limit = document.getElementById("limit").value;
+      let inputsDiv = document.getElementById("inputs");
+      inputsDiv.innerHTML = "";
+      for (let i = 0; i < limit; i++) {
+        inputsDiv.innerHTML += `<input type="number" id="num${i}" placeholder="Number ${i+1}">`;
+      }
+    }
+
+    function generateWheel() {
+      wheel.innerHTML = "";
+      let limit = document.getElementById("limit").value;
+      numbers = [];
+      for (let i = 0; i < limit; i++) {
+        let val = document.getElementById("num" + i).value;
+        if (val === "") { alert("Please enter all numbers!"); return; }
+        numbers.push(val);
+      }
+
+      let angle = 360 / numbers.length;
+      for (let i = 0; i < numbers.length; i++) {
+        let slice = document.createElement("div");
+        slice.className = "slice";
+        slice.style.background = `hsl(${i * angle}, 70%, 50%)`;
+        slice.style.transform = `rotate(${i * angle}deg) skewY(${90 - angle}deg)`;
+        slice.textContent = numbers[i];
+        wheel.appendChild(slice);
+      }
+    }
+
+    function spin() {
+      if (spinning) return;
+      spinning = true;
+      spinInterval = setInterval(() => {
+        currentRotation += 15;
+        wheel.style.transform = `rotate(${currentRotation}deg)`;
+      }, 50);
+    }
+
+    function stop() {
+      if (!spinning) return;
+      clearInterval(spinInterval);
+      spinning = false;
+
+      let finalRotation = currentRotation % 360;
+      let index = Math.floor((numbers.length - (finalRotation / (360 / numbers.length))) % numbers.length);
+      let chosen = numbers[index];
+
+      document.getElementById("result").textContent = "🎉 You got: " + chosen;
+    }
+  </script>
+</body>
+</html>
+
